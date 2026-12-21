@@ -1,16 +1,20 @@
-<div class="well">
-<h4>News</h4>
+<section class="news-panel" aria-labelledby="news-heading">
+  <div class="news-header">
+    <span class="news-label">From the lab</span>
+    <h2 id="news-heading">News</h2>
+  </div>
 
-{% for article in site.data.news limit:9 %}
-<p>
-  <span class="news-date"> {{ article.date }} </span><br>
-  {% if article.icon %}
-    <i class="{{ article.icon }}"></i>
-  {% endif %}
-  {{ article.headline | markdownify }}
-  <br>
-</p>
-{% endfor %}
+  <ol class="news-list">
+    {% for article in site.data.news limit:9 %}
+    <li class="news-item">
+      <span class="news-date">{{ article.date }}</span>
+      <div class="news-headline">
+        {% if article.icon %}<i class="{{ article.icon }}"></i>{% endif %}
+        {{ article.headline | markdownify }}
+      </div>
+    </li>
+    {% endfor %}
+  </ol>
 
-<h4><a href="{{ site.url }}{{ site.baseurl }}/allnews.html">... see all News</a></h4>
-</div>
+  <a class="news-more" href="{{ '/allnews.html' | relative_url }}">View all news <span aria-hidden="true">&rarr;</span></a>
+</section>
