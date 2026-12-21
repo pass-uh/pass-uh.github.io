@@ -1,0 +1,44 @@
+{% assign local_photos = site.static_files | where_exp: 'file', "file.path contains '/images/collage/'" %}
+{% assign collage_photos = local_photos %}
+{% if site.data.collage_photos %}{% assign collage_photos = site.data.collage_photos | concat: local_photos %}{% endif %}
+{% assign collage_photos = collage_photos | sort: 'name' %}
+{% capture collage_cards %}
+  {% for photo in collage_photos %}
+    {% assign photo_extension = photo.name | split: '.' | last | downcase %}
+    {% assign allowed_extension = '|' | append: photo_extension | append: '|' %}
+    {% if photo.image or '|jpg|jpeg|png|gif|webp|avif|' contains allowed_extension %}
+      {% if photo.image %}
+        {% assign photo_url = photo.image %}
+        {% assign photo_caption = photo.caption %}
+      {% else %}
+        {% assign photo_url = photo.path %}
+        {% assign name_parts = photo.basename | split: '-' %}
+        {% assign photo_number = name_parts.first | plus: 0 %}
+        {% if photo_number > 0 and name_parts.size > 1 %}
+          {% assign photo_caption = name_parts | shift | join: '-' | replace: '-', ' ' | replace: '_', ' ' %}
+        {% else %}
+          {% assign photo_caption = photo.basename | replace: '-', ' ' | replace: '_', ' ' %}
+        {% endif %}
+      {% endif %}
+      {% unless photo_url contains '://' %}{% assign photo_url = photo_url | relative_url %}{% endunless %}
+      <button class="photo-collage-card" type="button" aria-pressed="false">
+        <img src="{{ photo_url | escape }}" alt="">
+        <span>{{ photo_caption | escape }}</span>
+      </button>
+    {% endif %}
+  {% endfor %}
+{% endcapture %}
+{% assign collage_cards = collage_cards | strip %}
+{% unless collage_cards == empty %}
+<section class="photo-collage" aria-label="PaSS Lab photo collage" markdown="0">
+  <div class="photo-collage-stage">{{ collage_cards }}</div>
+  <div class="photo-collage-footer">
+    <nav class="photo-collage-controls" aria-label="Photo collage pages" hidden>
+      <button class="photo-collage-previous" type="button" aria-label="Previous photos">&larr;</button>
+      <span class="photo-collage-status" aria-live="polite"></span>
+      <button class="photo-collage-next" type="button" aria-label="Next photos">&rarr;</button>
+    </nav>
+  </div>
+</section>
+<script src="{{ '/js/photo-collage.js' | relative_url }}" defer></script>
+{% endunless %}

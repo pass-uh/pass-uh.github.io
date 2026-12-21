@@ -1,0 +1,15 @@
+- name: "4-research-showcase"
+  image: "https://www.uh.edu/nsm/_images/nsm/news-events/2026/20260428-research-showcase.jpg"
+  caption: "Research Showcase (2026)"
+
+- name: "3-pass-visit"
+  image: "/images/pass/Chanchal_Visist_2026.JPG"
+  caption: "Researchers' Visit to PaSS"
+
+- name: "2-university"
+  image: "https://uh.edu/about/mission/mission-banner.jpg"
+  caption: "University of Houston"
+
+- name: "1-hoffman-hall"
+  image: "https://www.uh.edu/class/sociology/_images/landing-pgs/pgh2.jpg"
+  caption: "Philip G. Hoffman Hall"
