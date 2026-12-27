@@ -542,6 +542,75 @@ h1, h2, h3, h4 {
 	font-weight: 700;
 }
 
+.project-publications {
+	max-width: 750px;
+	margin: 44px auto 0;
+	padding-top: 28px;
+	border-top: 1px solid #e3e8ea;
+}
+
+.project-publications h2 {
+	margin: 0 0 10px;
+	font-size: 25px;
+}
+
+.publications-page .project-publications {
+	margin-top: 0;
+	padding-top: 0;
+	border-top: 0;
+}
+
+.project-publications h1 {
+	margin: 0 0 16px;
+	font-size: 38px;
+	letter-spacing: -.02em;
+}
+
+.publications-list {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.publication-item {
+	padding: 17px 0;
+	border-top: 1px solid #e9edef;
+}
+
+.publication-title, .publication-authors, .publication-venue {
+	display: block;
+}
+
+.publication-title {
+	font-weight: 700;
+}
+
+.publication-authors {
+	margin-top: 4px;
+	color: #344a57;
+}
+
+.publication-venue {
+	color: #586773;
+	font-size: 14px;
+}
+
+.publication-project {
+	display: inline-block;
+	margin-top: 10px;
+	padding: 3px 10px;
+	border-radius: 4px;
+	background: #edf3f5;
+	color: #315f73;
+	font-size: 13px;
+	font-weight: 700;
+}
+
+.publication-project:hover, .publication-project:focus {
+	background: #dfecef;
+	color: #183f50;
+}
+
 #footer.panel {
 	margin: 0;
 	border: 0;
@@ -562,6 +631,18 @@ h1, h2, h3, h4 {
 	color: #fff;
 }
 
+@media (min-width: 768px) and (max-width: 991px) {
+	.navbar-default .navbar-brand {
+		gap: 8px;
+		font-size: 14px;
+	}
+
+	.navbar-default .navbar-nav > li > a {
+		padding-right: 9px;
+		padding-left: 9px;
+	}
+}
+
 @media (max-width: 767px) {
 	.navbar-default .navbar-brand {
 		max-width: calc(100% - 70px);
@@ -578,7 +659,7 @@ h1, h2, h3, h4 {
 		padding-bottom: 40px;
 	}
 
-	#homeid h1, #gridid > h1, #textid > h1, .projects-index > h1 {
+	#homeid h1, #gridid > h1, #textid > h1, .projects-index > h1, .project-publications h1 {
 		font-size: 32px;
 	}
 

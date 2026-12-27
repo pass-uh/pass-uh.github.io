@@ -2,6 +2,7 @@
 title: "Type Recovery"
 summary: "Recovering lost type information from low-level program representations through program analysis and large language models."
 order: 5
+publication_group: type-recovery
 ---
 
 Can we reconstruct the original types of a program when much of its type information is no longer available?

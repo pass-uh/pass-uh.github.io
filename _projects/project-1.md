@@ -2,6 +2,7 @@
 title: "ML Whiteboxing"
 summary: "Making opaque machine learning models auditable through program synthesis and software analysis."
 order: 1
+publication_group: ml-whiteboxing
 ---
 
 What if we could inspect, test, debug, and repair machine learning models the way we do traditional software?

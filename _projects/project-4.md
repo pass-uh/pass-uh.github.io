@@ -2,6 +2,7 @@
 title: "Quantum-Assisted Fuzzing"
 summary: "Exploring the potential of quantum computing to advance automated software testing and vulnerability discovery."
 order: 4
+publication_group: fuzzing
 ---
 
 Can quantum computing help us discover software vulnerabilities that are difficult to uncover using classical computing techniques?

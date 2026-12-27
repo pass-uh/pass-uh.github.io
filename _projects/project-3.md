@@ -2,6 +2,7 @@
 title: "Specification Mining"
 summary: "Leveraging large language models to extract accurate, complete, and implementation-independent specifications from source code."
 order: 3
+publication_group: specification-mining
 ---
 
 Can a large language model recover the specification of an algorithm from its implementation? Would it extract the same specification if the algorithm were implemented differently or in another programming language?

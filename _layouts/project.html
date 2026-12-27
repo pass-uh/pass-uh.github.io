@@ -9,4 +9,7 @@ layout: textlay
 	<div class="project-content">
 		{{ content }}
 	</div>
+	{% if page.publication_group %}
+	  {% include project-publications.html group=page.publication_group %}
+	{% endif %}
 </article>

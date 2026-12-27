@@ -2,6 +2,7 @@
 title: "C2Rust"
 summary: "Advancing automated C-to-Rust translation toward safer and semantically faithful software migration."
 order: 2
+publication_group: c2rust
 ---
 
 Does translating a C program into Rust necessarily make it safer? And what does it mean for a translation to be correct?

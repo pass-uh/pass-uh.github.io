@@ -1,0 +1,11 @@
+<li class="publication-item">
+  {% assign publication_url = include.publication.url %}
+  {% unless publication_url contains '://' %}{% assign publication_url = publication_url | relative_url %}{% endunless %}
+  <a class="publication-title" href="{{ publication_url | escape }}">{{ include.publication.title | escape }}</a>
+  <span class="publication-authors">{{ include.publication.authors | escape }} ({{ include.publication.year | escape }})</span>
+  <span class="publication-venue">{{ include.publication.venue | escape }}</span>
+  {% if include.show_project %}
+    {% assign associated_project = site.projects | where: 'publication_group', include.publication.project | first %}
+    {% if associated_project %}<a class="publication-project" href="{{ associated_project.url | relative_url }}">{{ associated_project.title | escape }}</a>{% endif %}
+  {% endif %}
+</li>
