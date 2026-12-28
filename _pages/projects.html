@@ -4,19 +4,21 @@ layout: textlay
 permalink: /projects/
 ---
 <div class="projects-index">
-  <h1>Projects</h1>
-  <p>Explore the projects underway at the PaSS Lab.</p>
+  <header class="lab-page-heading">
+    <h1>Projects</h1>
+    <p>Explore the projects underway at the PaSS Lab.</p>
+  </header>
 
   <div class="projects-grid">
     {% assign projects = site.projects | sort: 'order' %}
     {% for project in projects %}
-    <div class="panel panel-default">
+    <article class="panel panel-default">
       <div class="panel-body">
         <h2><a href="{{ project.url | relative_url }}">{{ project.title | escape }}</a></h2>
         <p>{{ project.summary | escape }}</p>
         <a href="{{ project.url | relative_url }}">View project &rarr;</a>
       </div>
-    </div>
+    </article>
     {% else %}
     <p>Project information is coming soon.</p>
     {% endfor %}

@@ -7,7 +7,7 @@ permalink: /allnews.html
 ---
 
 <section class="news-archive" aria-labelledby="archive-heading" markdown="0">
-  <header class="news-archive-header">
+  <header class="lab-page-heading">
     <span class="news-archive-label">From the lab</span>
     <h1 id="archive-heading">News</h1>
   </header>

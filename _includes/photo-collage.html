@@ -30,15 +30,13 @@
 {% endcapture %}
 {% assign collage_cards = collage_cards | strip %}
 {% unless collage_cards == empty %}
-<section class="photo-collage" aria-label="PaSS Lab photo collage" markdown="0">
+<section class="photo-collage" aria-label="PaSS Lab photo gallery" markdown="0">
   <div class="photo-collage-stage">{{ collage_cards }}</div>
-  <div class="photo-collage-footer">
-    <nav class="photo-collage-controls" aria-label="Photo collage pages" hidden>
-      <button class="photo-collage-previous" type="button" aria-label="Previous photos">&larr;</button>
-      <span class="photo-collage-status" aria-live="polite"></span>
-      <button class="photo-collage-next" type="button" aria-label="Next photos">&rarr;</button>
-    </nav>
-  </div>
+  <nav class="photo-collage-controls" aria-label="Photo collage pages" hidden>
+    <button class="photo-collage-previous" type="button" aria-label="Previous photos">&larr;</button>
+    <span class="photo-collage-status" aria-live="polite"></span>
+    <button class="photo-collage-next" type="button" aria-label="Next photos">&rarr;</button>
+  </nav>
 </section>
 <script src="{{ '/js/photo-collage.js' | relative_url }}" defer></script>
 {% endunless %}

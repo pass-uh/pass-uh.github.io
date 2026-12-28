@@ -1,0 +1,110 @@
+.pass-team {
+  --team-accent: #{$lab-accent};
+  --team-border: #{$lab-border};
+  --team-muted: #{$lab-muted};
+
+  &__header { @include lab-page-heading; }
+
+  &__eyebrow {
+    margin: 0 0 6px;
+    @include lab-eyebrow;
+  }
+
+  &__header h1 {
+    @include lab-page-title;
+    margin-bottom: 8px;
+  }
+
+  &__intro {
+    margin: 0;
+    color: var(--team-muted);
+    font-size: 18px;
+  }
+
+  &__jump, &__links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  &__jump { margin: 16px 0 28px; }
+
+  &__jump a, &__links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 32px;
+    padding: 3px 10px;
+    border: 1px solid var(--team-border);
+    border-radius: 6px;
+    background: #fff;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.35;
+  }
+
+  &__jump a:hover, &__links a:hover {
+    border-color: #d6aeb8;
+    background: #fff7f8;
+  }
+
+  &__section + &__section { margin-top: 30px; }
+
+  &__section > h2 {
+    margin: 0 0 12px;
+    font-size: 23px;
+    scroll-margin-top: 100px;
+  }
+
+  &__grid, &__alumni {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  &__grid { margin: 0; padding: 0; list-style: none; }
+  &__grid + &__alumni:not(:empty) { margin-top: 12px; }
+
+  &__card, &__alumni-group {
+    padding: 16px;
+    @include lab-card;
+  }
+
+  &__card {
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+  }
+
+  &__grid--featured &__card {
+    grid-column: 1 / -1;
+    border-left: 4px solid var(--team-accent);
+    background: $lab-surface;
+  }
+
+  img.pass-team__portrait {
+    flex: 0 0 auto;
+    width: 88px;
+    height: 88px;
+    margin: 0;
+    border-radius: 12px;
+    object-fit: cover;
+    object-position: center top;
+  }
+
+  &__details { min-width: 0; }
+  &__details h3, &__alumni-group h3 { margin: 0 0 4px; font-size: 18px; }
+  &__details p { margin: 0; color: var(--team-muted); line-height: 1.5; }
+  &__education { margin: 8px 0 0; padding-left: 18px; }
+  &__links { margin-top: 9px; }
+
+  &__alumni-group { background: $lab-surface; }
+  &__alumni-group ul { margin: 6px 0 0; padding-left: 18px; }
+  &__alumni-group li + li { margin-top: 3px; }
+
+  @media (max-width: 720px) {
+    &__grid, &__alumni { grid-template-columns: minmax(0, 1fr); }
+    &__card, &__alumni-group { padding: 12px; }
+    &__card { gap: 12px; }
+    img.pass-team__portrait { width: 68px; height: 68px; }
+  }
+}

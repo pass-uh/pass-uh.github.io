@@ -1,20 +1,13 @@
 ---
-title: "Allan Lab - Vacancies"
+title: "PaSS Lab - Open Positions"
 layout: textlay
+page_class: positions-page
 excerpt: "Openings"
 sitemap: false
 permalink: /vacancies
 ---
 
 # Open positions
-
-<style>
-  
-/* Override bold color to black for this page only */
-strong {
-  color: black !important;
-}
-</style>
 
 We're recruiting students who are excited about building the next generation of approaches and tools for **automating software development** and improving **code quality, reliability, and security**. My group works on topics such as:
 
@@ -23,6 +16,7 @@ We're recruiting students who are excited about building the next generation of 
 - Software quality and security assurance
 
 **Please note:** All applications are handled centrally through the [UH CS Graduate Admissions page](https://uh.edu/nsm/computer-science/graduate/admissions/). We cannot admit students directly.
+{: .positions-admissions }
 
 ---
 

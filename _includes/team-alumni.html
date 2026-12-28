@@ -1,0 +1,8 @@
+{% if include.members.size > 0 %}
+  <div class="pass-team__alumni-group">
+    <h3>{{ include.title }}</h3>
+    <ul>
+      {% for person in include.members %}<li>{{ person.name | escape }}</li>{% endfor %}
+    </ul>
+  </div>
+{% endif %}

@@ -5,8 +5,12 @@
 {% endif %}
 {% if publications.size > 0 %}
 <section class="project-publications" aria-label="Publications">
-  {% if include.show_all %}<h1>{{ include.heading | escape }}</h1>{% else %}<h2>Publications</h2>{% endif %}
-  <ol class="publications-list">
+  {% if include.show_all %}
+    <header class="lab-page-heading"><h1>{{ include.heading | escape }}</h1></header>
+  {% else %}
+    <h2>Publications</h2>
+  {% endif %}
+  <ol class="publications-list" role="list">
     {% for publication in publications %}
       {% include publication-item.html publication=publication show_project=include.show_all %}
     {% endfor %}

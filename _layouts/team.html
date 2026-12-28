@@ -1,7 +1,50 @@
 ---
 layout: default
 ---
-<div id="team" class="col-sm-12">
-  {{ content }}
+{% assign alumni = site.data.alumni_members %}
+{% assign visitor_alumni = site.data.alumni_visitors %}
+{% assign masters_alumni = site.data.alumni_msc %}
+{% assign undergrad_alumni = site.data.alumni_bsc %}
+<div id="team" class="col-sm-12 pass-team">
+  <header class="pass-team__header">
+    <p class="pass-team__eyebrow">PaSS Lab · University of Houston</p>
+    <h1>Our Team</h1>
+    <p class="pass-team__intro">Productivity and Security in Software Systems (PaSS) Lab, Department of Computer Science</p>
+  </header>
+
+  <nav class="pass-team__jump" aria-label="Team page sections">
+    {% if site.data.team_members.size > 0 %}<a href="#director">Director</a>{% endif %}
+    {% if site.data.postdocs.size > 0 %}<a href="#postdocs">Postdocs</a>{% endif %}
+    {% if site.data.phd_students.size > 0 %}<a href="#phd-students">Ph.D. students</a>{% endif %}
+    {% if site.data.grad_undergrad_students.size > 0 %}<a href="#master-and-undergraduate-students">Master’s and undergraduate students</a>{% endif %}
+    {% if alumni.size > 0 or visitor_alumni.size > 0 or masters_alumni.size > 0 or undergrad_alumni.size > 0 %}<a href="#alumni">Alumni and former visitors</a>{% endif %}
+    <a href="#administrative-support">Administrative support</a>
+  </nav>
+
+  {% include team-group.html id="director" title="Director" members=site.data.team_members featured=true contact=true office=true %}
+  {% include team-group.html id="postdocs" title="Postdocs" members=site.data.postdocs contact=true office=true %}
+  {% include team-group.html id="phd-students" title="Ph.D. students" members=site.data.phd_students contact=true %}
+  {% include team-group.html id="master-and-undergraduate-students" title="Master’s and undergraduate students" members=site.data.grad_undergrad_students contact=true %}
+
+  {% if alumni.size > 0 or visitor_alumni.size > 0 or masters_alumni.size > 0 or undergrad_alumni.size > 0 %}
+    <section class="pass-team__section" aria-labelledby="alumni">
+      <h2 id="alumni">Alumni and former visitors</h2>
+      {% if alumni.size > 0 %}
+        <ul class="pass-team__grid" role="list">
+          {% for member in alumni %}{% include team-member.html member=member %}{% endfor %}
+        </ul>
+      {% endif %}
+      <div class="pass-team__alumni">
+        {% include team-alumni.html title="Former visitors" members=visitor_alumni %}
+        {% include team-alumni.html title="Master’s alumni" members=masters_alumni %}
+        {% include team-alumni.html title="Undergraduate alumni" members=undergrad_alumni %}
+      </div>
+    </section>
+  {% endif %}
+
+  <section class="pass-team__section" aria-labelledby="administrative-support">
+    <h2 id="administrative-support">Administrative support</h2>
+    {{ content }}
+  </section>
 </div>
 

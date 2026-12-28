@@ -1,0 +1,32 @@
+{% assign person = include.member %}
+{% assign show_email = false %}
+{% if include.contact and person.email and person.email != empty %}{% assign show_email = true %}{% endif %}
+{% assign show_website = false %}
+{% if person.website and person.website != empty %}{% assign show_website = true %}{% endif %}
+<li class="pass-team__card">
+  {% if person.photo and person.photo != empty %}
+    <img class="pass-team__portrait" src="{{ person.photo | prepend: '/images/teampic/' | relative_url | escape }}" alt="" width="88" height="88"{% unless include.featured %} loading="lazy"{% endunless %}>
+  {% endif %}
+  <div class="pass-team__details">
+    <h3>{{ person.name | escape }}</h3>
+    {% if person.info %}<p>{{ person.info | escape }}</p>{% endif %}
+    {% if include.office and person.location %}<p>Office: {{ person.location | escape }}</p>{% endif %}
+    {% if person.number_educ > 0 %}
+      <ul class="pass-team__education">
+        {% for i in (1..person.number_educ) %}
+          {% assign key = 'education' | append: i %}
+          {% if person[key] %}<li>{{ person[key] | markdownify }}</li>{% endif %}
+        {% endfor %}
+      </ul>
+    {% endif %}
+    {% if show_email or show_website %}
+      <div class="pass-team__links">
+        {% if show_email %}<a href="mailto:{{ person.email | escape }}" aria-label="Email {{ person.name | escape }}">Email</a>{% endif %}
+        {% if show_website %}
+          {% if person.website contains 'linkedin.com' %}{% assign profile_label = 'LinkedIn' %}{% else %}{% assign profile_label = 'Website' %}{% endif %}
+          <a href="{{ person.website | escape }}" aria-label="{{ person.name | escape }}’s {{ profile_label }}">{{ profile_label }}</a>
+        {% endif %}
+      </div>
+    {% endif %}
+  </div>
+</li>

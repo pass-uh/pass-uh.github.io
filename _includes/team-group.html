@@ -1,0 +1,10 @@
+{% if include.members.size > 0 %}
+  <section class="pass-team__section" aria-labelledby="{{ include.id }}">
+    <h2 id="{{ include.id }}">{{ include.title }}</h2>
+    <ul class="pass-team__grid{% if include.featured %} pass-team__grid--featured{% endif %}" role="list">
+      {% for member in include.members %}
+        {% include team-member.html member=member featured=include.featured contact=include.contact office=include.office %}
+      {% endfor %}
+    </ul>
+  </section>
+{% endif %}

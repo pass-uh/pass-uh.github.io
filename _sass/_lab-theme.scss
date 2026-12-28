@@ -1,0 +1,34 @@
+$lab-accent: #9b1733;
+$lab-ink: #182c3b;
+$lab-muted: #52616b;
+$lab-border: #e7e2e4;
+$lab-surface: #faf9f9;
+$lab-tint: #fff7f8;
+$lab-radius: 12px;
+
+@mixin lab-card {
+  border: 1px solid $lab-border;
+  border-radius: $lab-radius;
+  background: #fff;
+  box-shadow: none;
+}
+
+@mixin lab-page-heading {
+  padding: 8px 0 20px;
+  border-bottom: 1px solid $lab-border;
+}
+
+@mixin lab-page-title {
+  margin: 0;
+  color: $lab-ink;
+  font-size: clamp(34px, 5vw, 48px);
+  letter-spacing: -.025em;
+}
+
+@mixin lab-eyebrow {
+  color: $lab-accent;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .09em;
+  text-transform: uppercase;
+}

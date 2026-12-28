@@ -1,4 +1,4 @@
-<li class="publication-item">
+<li class="publication-item"{% if include.show_project and include.publication.project %} data-project="{{ include.publication.project | escape }}"{% endif %}>
   {% assign publication_url = include.publication.url %}
   {% unless publication_url contains '://' %}{% assign publication_url = publication_url | relative_url %}{% endunless %}
   <a class="publication-title" href="{{ publication_url | escape }}">{{ include.publication.title | escape }}</a>

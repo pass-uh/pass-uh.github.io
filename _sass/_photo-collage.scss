@@ -8,9 +8,9 @@
 	grid-template-columns: repeat(2, minmax(0, 1fr));
 	gap: 16px;
 	padding: 20px;
-	border: 1px solid #e8e3dd;
-	border-radius: 14px;
-	background: radial-gradient(circle at 20% 20%, #fff 0, transparent 45%), #f1eee9;
+	border: 1px solid #eeece9;
+	border-radius: 12px;
+	background: #fff;
 }
 
 .photo-collage-stage.is-ready {
@@ -27,7 +27,7 @@
 	border: 1px solid #e9e7e3;
 	border-radius: 3px;
 	background: #fff;
-	box-shadow: 0 8px 22px rgba(24, 44, 59, .18);
+	box-shadow: 0 4px 12px rgba(24, 44, 59, .07);
 	color: #344a57;
 	cursor: pointer;
 	text-align: left;
@@ -84,7 +84,7 @@
 #homeid .photo-collage-card:hover,
 #homeid .photo-collage-card:focus-visible {
 	z-index: 2;
-	box-shadow: 0 14px 28px rgba(24, 44, 59, .25);
+	box-shadow: 0 10px 22px rgba(24, 44, 59, .14);
 }
 
 #homeid .photo-collage-stage.is-ready .photo-collage-card.is-active {
@@ -92,22 +92,15 @@
 	top: 50%;
 	left: 28%;
 	transform: translateY(-50%) scale(1.18);
-	box-shadow: 0 20px 40px rgba(24, 44, 59, .3);
-}
-
-.photo-collage-footer {
-	display: flex;
-	align-items: center;
-	justify-content: flex-end;
-	flex-wrap: wrap;
-	gap: 10px;
-	margin-top: 10px;
+	box-shadow: 0 14px 28px rgba(24, 44, 59, .18);
 }
 
 .photo-collage-controls:not([hidden]) {
 	display: flex;
 	align-items: center;
+	justify-content: flex-end;
 	gap: 10px;
+	margin-top: 10px;
 	color: #536570;
 	font-size: 13px;
 }
