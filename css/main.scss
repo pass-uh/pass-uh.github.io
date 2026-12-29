@@ -525,12 +525,15 @@ h1, h2, h3, h4 {
 .publication-title {
 	color: $lab-ink;
 	font-weight: 700;
+}
+
+a.publication-title {
 	text-decoration: underline;
 	text-decoration-color: #819098;
 	text-underline-offset: .16em;
 }
 
-.publication-title:hover, .publication-title:focus {
+a.publication-title:hover, a.publication-title:focus {
 	color: $lab-accent;
 	text-decoration-color: currentColor;
 }

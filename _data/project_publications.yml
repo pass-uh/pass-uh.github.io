@@ -31,6 +31,11 @@
   category: "background"
   relation: "Related background in structured-input repair for fuzzing."
 
+- title: "ReachForge: Plan-Guided Synthesis of Vulnerability-Directed Fuzz Harnesses"
+  authors: "Tiwari, S., Shokri, A., Fu, Z., & Ravindran, B."
+  project: "fuzzing"
+  category: "background"
+
 - title: "Search-Based Multi-Trajectory Refinement for Safe C-to-Rust Translation with Large Language Models"
   authors: "Sim, H., Cho, H., Go, Y., Zarkouei, S. A. K., Fu, Z., Shokri, A., & Ravindran, B."
   year: "2025"
